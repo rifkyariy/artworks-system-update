@@ -9,98 +9,97 @@ interface Props {
 
 const RANDOM_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;:,.<>?'
 
-const SYSTEM_LINES = [
+const SYSTEM_LINES_SCAN = [
   { text: '┌──────────────────────────────────────────────┐', delay: 0, color: 'cyan' },
-  { text: '│  fstar* SYSTEM SCAN UTILITY — v2.3.1         │', delay: 50, color: 'cyan' },
-  { text: '│  Operation: NATIONAL STRUCTURE DEFRAGMENT     │', delay: 50, color: 'cyan' },
-  { text: '└──────────────────────────────────────────────┘', delay: 50, color: 'cyan' },
+  { text: '│    fstar* SYSTEM INTEGRITY AUDIT — v1.0.1    │', delay: 25, color: 'cyan' },
+  { text: '│         Operation: GOVT CORE ANALYSIS        │', delay: 25, color: 'cyan' },
+  { text: '└──────────────────────────────────────────────┘', delay: 25, color: 'cyan' },
+  { text: '', delay: 50, color: 'white' },
+  { text: '[INIT] Loading core modules...', delay: 100, color: 'yellow' },
+  { text: '        boot/justice.kernel       [ERROR]', delay: 150, color: 'red' },
+  { text: '        boot/transparency.sys     [MISSING]', delay: 150, color: 'red' },
+  { text: '        boot/equality.driver      [CORRUPT]', delay: 150, color: 'red' },
+  { text: '[SYS] Detected System: GOVT_FRAMEWORK (UNSTABLE)', delay: 100, color: 'white' },
+  { text: '[WARN] Integrity check: CATASTROPHIC FAILURE', delay: 100, color: 'red' },
+  { text: '[INFO] Starting full scan of all system nodes...', delay: 150, color: 'yellow' },
+  { text: '', delay: 50, color: 'white' },
+  { text: '──────────────────────────────────────────────', delay: 50, color: 'cyan' },
+  { text: 'AUDIT (Stage 1/2): CORE SYSTEM', delay: 50, color: 'cyan' },
+  { text: '──────────────────────────────────────────────', delay: 50, color: 'cyan' },
+  { text: '[ 10%] Scanning /root/politics...', delay: 150, color: 'white' },
+  { text: '        [CRITICAL] corruption.log → 9.8TB (unlogged)', delay: 100, color: 'red' },
+  { text: '        [CRITICAL] nepo-baby.links → 4,192 hardlinks detected', delay: 100, color: 'red' },
+  { text: '[ 25%] Scanning /security/police...', delay: 150, color: 'white' },
+  { text: '        [CRITICAL] suppression_protocol.daemon → RUNNING (PID 67)', delay: 100, color: 'red' },
+  { text: '        [CRITICAL] accountability.module → NULL', delay: 100, color: 'red' },
+  { text: '[ 40%] Scanning /media/broadcast...', delay: 150, color: 'white' },
+  { text: '        [CRITICAL] media_control.filter → ALREADY ACTIVE', delay: 100, color: 'red' },
+  { text: '        [CRITICAL] buzzer.injector → RUNNING (PID 441)', delay: 100, color: 'red' },
+  { text: '[ 55%] Scanning /sys/military...', delay: 150, color: 'white' },
+  { text: '        [CRITICAL] civilian_override.lock → ENABLED', delay: 100, color: 'red' },
+  { text: '[ 70%] Scanning /var/log/environment...', delay: 150, color: 'white' },
+  { text: '        [CRITICAL] eco_stability.index → 14% (FALLING)', delay: 100, color: 'red' },
+  { text: '        [CRITICAL] resource_depletion.rate → 89% (FATAL)', delay: 100, color: 'red' },
+  { text: '[ 90%] Scanning /etc/bull/sh*t...', delay: 150, color: 'white' },
+  { text: '        [CRITICAL] toxic_food_meals.log → 16.109 (victims)', delay: 100, color: 'red' },
+  { text: '', delay: 50, color: 'white' },
+  { text: '──────────────────────────────────────────────', delay: 50, color: 'cyan' },
+  { text: 'PATCH (Stage 2/2): ATTEMPTING REPAIR', delay: 50, color: 'cyan' },
+  { text: '──────────────────────────────────────────────', delay: 50, color: 'cyan' },
+  { text: '[INFO] Attempting standard patch procedure...', delay: 150, color: 'yellow' },
+  { text: '[PATCH] Applying \'accountability.patch\'...', delay: 300, color: 'white' },
+  { text: '        ...ACCESS DENIED. [FAILED]', delay: 150, color: 'red' },
+  { text: '[PATCH] Applying \'transparency.fix\'...', delay: 300, color: 'white' },
+  { text: '        ...FILE CORRUPTED. [FAILED]', delay: 150, color: 'red' },
+  { text: '[PATCH] Applying \'eco_reform.pkg\'...', delay: 300, color: 'white' },
+  { text: '        ...INSUFFICIENT PERMISSIONS. [FAILED]', delay: 150, color: 'red' },
+  { text: '', delay: 50, color: 'white' },
+  { text: '[FATAL] Standard patches are incompatible with current corruption.', delay: 150, color: 'red' },
+  { text: '', delay: 50, color: 'white' },
+  { text: '[FATAL] System is unresolvable by conventional means.', delay: 150, color: 'red' },
   { text: '', delay: 100, color: 'white' },
-  { text: '[INIT] Loading core modules...', delay: 200, color: 'yellow' },
-  { text: '        boot/justice.kernel       [OK]', delay: 300, color: 'green' },
-  { text: '        boot/equality.sys         [OK]', delay: 300, color: 'green' },
-  { text: '        boot/hope_driver          [OK]', delay: 300, color: 'green' },
-  { text: '[SYS] Detected System: GOVT v1984.09.13', delay: 200, color: 'white' },
-  { text: '[WARN] Integrity check: FAILED', delay: 200, color: 'red' },
-  { text: '[INFO] Starting full scan of social filesystem...', delay: 400, color: 'yellow' },
-  { text: '', delay: 100, color: 'white' },
-  { text: '──────────────────────────────────────────────', delay: 100, color: 'cyan' },
-  { text: 'SCAN SUMMARY (Stage 1/4): FILE SYSTEM', delay: 100, color: 'cyan' },
-  { text: '──────────────────────────────────────────────', delay: 100, color: 'cyan' },
-  { text: '[  3%] Scanning /root/politics ...', delay: 400, color: 'white' },
-  { text: '        corruption_flagged → 132 entries', delay: 200, color: 'red' },
-  { text: '        privilege_links     → 47 hardlinks', delay: 200, color: 'red' },
-  { text: '        shadow_accounts     → 19 hidden users', delay: 200, color: 'red' },
-  { text: '[ 12%] Repairing political.index ...', delay: 400, color: 'white' },
-  { text: '        removing lobby_data.bin', delay: 200, color: 'yellow' },
-  { text: '        rewriting fairvote.cfg ... [OK]', delay: 300, color: 'green' },
-  { text: '', delay: 100, color: 'white' },
-  { text: '[ 24%] Scanning /security/police ...', delay: 400, color: 'white' },
-  { text: '        found 9 instances of excessive_force.log', delay: 200, color: 'red' },
-  { text: '        removing suppression_cache/', delay: 200, color: 'yellow' },
-  { text: '        rewriting protection_protocols ... [OK]', delay: 300, color: 'green' },
-  { text: '', delay: 100, color: 'white' },
-  { text: '[ 37%] Scanning /military ...', delay: 400, color: 'white' },
-  { text: '        detaching override.kernel', delay: 200, color: 'yellow' },
-  { text: '        uninstalling war_asset.pkg', delay: 200, color: 'yellow' },
-  { text: '        rewriting peace_operations.dll ... [OK]', delay: 300, color: 'green' },
-  { text: '', delay: 100, color: 'white' },
-  { text: '──────────────────────────────────────────────', delay: 100, color: 'cyan' },
-  { text: 'DEFRAG (Stage 2/4): POWER DISTRIBUTION', delay: 100, color: 'cyan' },
-  { text: '──────────────────────────────────────────────', delay: 100, color: 'cyan' },
-  { text: '[ 44%] Analyzing resource fragmentation...', delay: 400, color: 'white' },
-  { text: '        energy.flow   → centralized', delay: 200, color: 'red' },
-  { text: '        media.control → restricted', delay: 200, color: 'red' },
-  { text: '        wealth.index  → unequal', delay: 200, color: 'red' },
-  { text: '[ 51%] Redistributing nodes...', delay: 400, color: 'white' },
-  { text: '        shifting resources → citizen_groups/', delay: 200, color: 'yellow' },
-  { text: '        assigning write access → public_initiatives/', delay: 200, color: 'yellow' },
-  { text: '        recalculating power map ... done', delay: 300, color: 'green' },
-  { text: '', delay: 100, color: 'white' },
-  { text: '──────────────────────────────────────────────', delay: 100, color: 'cyan' },
-  { text: 'OPTIMIZE (Stage 3/4): PUBLIC TRUST CACHE', delay: 100, color: 'cyan' },
-  { text: '──────────────────────────────────────────────', delay: 100, color: 'cyan' },
-  { text: '[ 59%] Scanning /media ...', delay: 400, color: 'white' },
-  { text: '        propaganda.sys detected (corruption level: 82%)', delay: 200, color: 'red' },
-  { text: '        removing echo_chamber.dll', delay: 200, color: 'yellow' },
-  { text: '        injecting transparency.api ... [OK]', delay: 300, color: 'green' },
-  { text: '[ 66%] Validating communication channels...', delay: 400, color: 'white' },
-  { text: '        Restoring independent_voice.db', delay: 200, color: 'yellow' },
-  { text: '        Encrypting disinfo_streams ... [OK]', delay: 300, color: 'green' },
-  { text: '', delay: 100, color: 'white' },
-  { text: '[ 73%] Scanning /economy ...', delay: 400, color: 'white' },
-  { text: '        removing tax_evasion.tmp', delay: 200, color: 'yellow' },
-  { text: '        cleaning foreign_asset_table ...', delay: 200, color: 'yellow' },
-  { text: '        merging community_fund.db ... done', delay: 300, color: 'green' },
-  { text: '', delay: 100, color: 'white' },
-  { text: '──────────────────────────────────────────────', delay: 100, color: 'cyan' },
-  { text: 'REBUILD (Stage 4/4): SOCIAL CORE', delay: 100, color: 'cyan' },
-  { text: '──────────────────────────────────────────────', delay: 100, color: 'cyan' },
-  { text: '[ 81%] Checking empathy registry...', delay: 400, color: 'white' },
-  { text: '        installing empathy_core.pkg', delay: 200, color: 'yellow' },
-  { text: '        initializing unity_driver ... [OK]', delay: 300, color: 'green' },
-  { text: '[ 88%] Rebuilding education.cluster ...', delay: 400, color: 'white' },
-  { text: '        linking truth_module', delay: 200, color: 'yellow' },
-  { text: '        optimizing creative_thought.dll ... [OK]', delay: 300, color: 'green' },
-  { text: '', delay: 100, color: 'white' },
-  { text: '[ 95%] Re-indexing moral_database ...', delay: 400, color: 'white' },
-  { text: '        updating human_values.conf', delay: 200, color: 'yellow' },
-  { text: '        compiling compassion_engine ... [OK]', delay: 300, color: 'green' },
-  { text: '', delay: 100, color: 'white' },
-  { text: '──────────────────────────────────────────────', delay: 100, color: 'cyan' },
-  { text: 'FINALIZATION', delay: 100, color: 'cyan' },
-  { text: '──────────────────────────────────────────────', delay: 100, color: 'cyan' },
-  { text: '[ 99%] Defragmentation completed successfully.', delay: 400, color: 'white' },
-  { text: '        Total corruption removed: 98.3%', delay: 200, color: 'green' },
-  { text: '        Total system recovery:    99.7%', delay: 200, color: 'green' },
-  { text: '[100%] System stability: RESTORED', delay: 400, color: 'green' },
-  { text: '', delay: 100, color: 'white' },
-  { text: '──────────────────────────────────────────────', delay: 100, color: 'cyan' },
-  { text: 'Reboot required to apply new configuration.', delay: 200, color: 'yellow' },
-  { text: 'Execute:', delay: 100, color: 'white' },
-  { text: '   $ reboot --clean', delay: 200, color: 'green' },
-  { text: '   $ echo "System integrity restored under fstar* protocol."', delay: 200, color: 'green' },
-  { text: '──────────────────────────────────────────────', delay: 300, color: 'cyan' },
-]
+  { text: '[INFO] Attempting to pull people power repository...', delay: 150, color: 'red' },
+
+  { text: '> ', delay: 50, color: 'white' },
+];
+
+const SYSTEM_LINES_PATCH = [
+  { text: '[AUTH] Key \'Y\' accepted. Escalating privileges...', delay: 100, color: '#EB8ACA' },
+  { text: '[AUTH] \'17+8_PEOPLE_POWER_PATCH\' SIGNATURE VERIFIED.', delay: 150, color: '#EB8ACA' },
+  { text: '[INIT] FORKING NEW KERNEL FROM \'THE_PEOPLE.CORE\'...', delay: 150, color: '#EB8ACA' },
+  { text: '', delay: 50, color: '#EB8ACA' },
+  { text: '┌──────────────────────────────────────────────┐', delay: 25, color: '#EB8ACA' },
+  { text: '│  APPLYING ROOT PATCH: 17+8_PEOPLE_POWER      │', delay: 25, color: '#EB8ACA' },
+  { text: '│  WARNING: DO NOT POWER OFF SYSTEM.           │', delay: 25, color: '#EB8ACA' },
+  { text: '└──────────────────────────────────────────────┘', delay: 25, color: '#EB8ACA' },
+  { text: '', delay: 50, color: '#EB8ACA' },
+  { text: '[  0%] Initializing patch environment...', delay: 150, color: '#EB8ACA' },
+  { text: '[ 10%] Unpacking core files...', delay: 150, color: '#EB8ACA' },
+  { text: '[ 20%] Bypassing stale \'GOVT_FRAMEWORK\' locks... [OK]', delay: 150, color: '#EB8ACA' },
+  { text: '[ 30%] Disabling all suppression daemons... [OK]', delay: 150, color: '#EB8ACA' },
+  { text: '', delay: 50, color: '#EB8ACA' },
+  { text: '[ 40%] Stage 1/3: Purging corrupt modules...', delay: 100, color: '#EB8ACA' },
+  { text: '[ 45%]   Purging /root/politics/corruption.log ... [OK]', delay: 150, color: '#EB8ACA' },
+  { text: '[ 50%]   Purging /security/police/suppression_protocol.daemon ... [OK]', delay: 150, color: '#EB8ACA' },
+  { text: '[ 55%]   Purging /media/broadcast/media_control.filter ... [OK]', delay: 150, color: '#EB8ACA' },
+  { text: '', delay: 50, color: '#EB8ACA' },
+  { text: '[ 60%] Stage 2/3: Installing new core components...', delay: 100, color: '#EB8ACA' },
+  { text: '[ 70%]   Injecting \'justice_v2.0.kernel\' ... [OK]', delay: 150, color: '#EB8ACA' },
+  { text: '[ 75%]   Injecting \'transparency_v2.0.sys\' ... [OK]', delay: 150, color: '#EB8ACA' },
+  { text: '[ 80%]   Injecting \'equality_v2.0.driver\' ... [OK]', delay: 150, color: '#EB8ACA' },
+  { text: '[ 85%]   Compiling \'eco_reversal.module\' ... [OK]', delay: 150, color: '#EB8ACA' },
+  { text: '', delay: 50, color: '#EB8ACA' },
+  { text: '[ 90%] Stage 3/3: Finalizing...', delay: 100, color: '#EB8ACA' },
+  { text: '[ 95%] Seizing I/O control from all nodes... [OK]', delay: 150, color: '#EB8ACA' },
+  { text: '[ 99%] Establishing new consensus... [OK]', delay: 150, color: '#EB8ACA' },
+  { text: '', delay: 50, color: '#EB8ACA' },
+  { text: '[100%] PATCH APPLIED. SYSTEM CORE REBUILT.', delay: 150, color: '#EB8ACA' },
+  { text: '[100%] ALL POWER RETURNED TO PUBLIC NODES.', delay: 150, color: '#EB8ACA' },
+  { text: '──────────────────────────────────────────────', delay: 50, color: '#EB8ACA' },
+  { text: '', delay: 100, color: '#EB8ACA' },
+  { text: 'SYSTEM REBOOTING... APPLYING NEW FRAMEWORK.', delay: 300, color: '#EB8ACA' },
+  { text: '--- PRESS ANY KEY TO CONTINUE ---', delay: 150, color: '#EB8ACA' },
+];
 
 export default function AsciiAnimation({ asciiContent }: Props) {
   const [displayText, setDisplayText] = useState<string[]>([])
@@ -108,6 +107,15 @@ export default function AsciiAnimation({ asciiContent }: Props) {
   const [systemLines, setSystemLines] = useState<Array<{ text: string; color: string }>>([])
   const [currentLineIndex, setCurrentLineIndex] = useState(0)
   const [showCursor, setShowCursor] = useState(true)
+  const [titleScreenLines, setTitleScreenLines] = useState<string[]>([])
+  const [showTitleScreen, setShowTitleScreen] = useState(true)
+  const [isTransitioning, setIsTransitioning] = useState(false)
+  const [actionText, setActionText] = useState('-- PRESS [X] TO CONTINUE --')
+  const [showPopup, setShowPopup] = useState(false)
+  const [patchApplied, setPatchApplied] = useState(false)
+  const [bgColor, setBgColor] = useState('#0000ff')
+  const [progress, setProgress] = useState(0)
+  const [progressStatus, setProgressStatus] = useState('')
   const terminalRef = useRef<HTMLDivElement>(null)
 
   // Scatter animation effect for ASCII
@@ -118,15 +126,15 @@ export default function AsciiAnimation({ asciiContent }: Props) {
     const animationDuration = 2000 // 2 seconds total
     const updates = 60
     const totalFrames = (animationDuration / 1000) * updates
-    
-    const randomChars = chars.map(char => 
+
+    const randomChars = chars.map(char =>
       char === ' ' || char === '\n' ? char : RANDOM_CHARS[Math.floor(Math.random() * RANDOM_CHARS.length)]
     )
     setDisplayText(randomChars)
 
     const revealOrder = chars.map((_, idx) => idx)
       .filter(idx => chars[idx] !== ' ' && chars[idx] !== '\n')
-    
+
     for (let i = revealOrder.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [revealOrder[i], revealOrder[j]] = [revealOrder[j], revealOrder[i]]
@@ -165,27 +173,124 @@ export default function AsciiAnimation({ asciiContent }: Props) {
 
   // System terminal animation
   useEffect(() => {
-    if (isAnimating) return
+    if (isAnimating || showTitleScreen) return
 
+    const currentLines = patchApplied ? SYSTEM_LINES_PATCH : SYSTEM_LINES_SCAN
     let lineIndex = 0
     let totalDelay = 0
 
     const scheduleNextLine = () => {
-      if (lineIndex >= SYSTEM_LINES.length) return
+      if (lineIndex >= currentLines.length) {
+        // Show popup after scan completes
+        if (!patchApplied) {
+          setTimeout(() => setShowPopup(true), 1000)
+          setProgress(100)
+          setProgressStatus('SCAN COMPLETE')
+        } else {
+          setProgress(100)
+          setProgressStatus('PATCH COMPLETE')
+        }
+        return
+      }
 
-      const line = SYSTEM_LINES[lineIndex]
+      const line = currentLines[lineIndex]
       totalDelay += line.delay
 
       setTimeout(() => {
         setSystemLines(prev => [...prev, { text: line.text, color: line.color }])
         setCurrentLineIndex(lineIndex + 1)
+
+        // Update progress and status based on current line
+        const progressPercentage = ((lineIndex + 1) / currentLines.length) * 100
+        setProgress(Math.floor(progressPercentage))
+
+        // Set status based on current phase
+        if (patchApplied) {
+          if (progressPercentage < 20) setProgressStatus('INITIALIZING')
+          else if (progressPercentage < 40) setProgressStatus('PURGING CORRUPT MODULES')
+          else if (progressPercentage < 60) setProgressStatus('INSTALLING COMPONENTS')
+          else if (progressPercentage < 90) setProgressStatus('FINALIZING')
+          else setProgressStatus('APPLYING CHANGES')
+        } else {
+          if (progressPercentage < 30) setProgressStatus('LOADING MODULES')
+          else if (progressPercentage < 70) setProgressStatus('SCANNING SYSTEM')
+          else if (progressPercentage < 90) setProgressStatus('ATTEMPTING REPAIR')
+          else setProgressStatus('ANALYZING RESULTS')
+        }
+
         lineIndex++
         scheduleNextLine()
       }, totalDelay)
     }
 
     scheduleNextLine()
-  }, [isAnimating])
+  }, [isAnimating, showTitleScreen, patchApplied])
+
+  // Title screen animation
+  useEffect(() => {
+    if (isAnimating || !showTitleScreen) return
+
+    const lines = [
+      '',
+      TITLE_SCREEN.main,
+      '',
+      TITLE_SCREEN.sub,
+      '',
+      TITLE_SCREEN.footer
+    ]
+
+    let lineIndex = 0
+    const animateLines = () => {
+      if (lineIndex < lines.length) {
+        setTimeout(() => {
+          setTitleScreenLines(prev => [...prev, lines[lineIndex]])
+          lineIndex++
+          animateLines()
+        }, 600)
+      }
+    }
+
+    animateLines()
+  }, [isAnimating, showTitleScreen])
+
+  // Listen for X key press
+  useEffect(() => {
+    if (isAnimating || !showTitleScreen || isTransitioning) return
+
+    const handleKeyPress = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() === 'x') {
+        setActionText('SCAN INITIATED')
+        setIsTransitioning(true)
+        setTimeout(() => {
+          setShowTitleScreen(false)
+        }, 800)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyPress)
+    return () => window.removeEventListener('keydown', handleKeyPress)
+  }, [isAnimating, showTitleScreen, isTransitioning])
+
+  // Listen for Y/N key press on popup
+  useEffect(() => {
+    if (!showPopup) return
+
+    const handlePopupKeyPress = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() === 'y') {
+        setShowPopup(false)
+        setBgColor('#25662B')
+        setSystemLines([])
+        setCurrentLineIndex(0)
+        setProgress(0) // Reset progress for patch
+        setPatchApplied(true)
+      } else if (e.key.toLowerCase() === 'n') {
+        setShowPopup(false)
+      }
+    }
+
+    window.addEventListener('keydown', handlePopupKeyPress)
+    return () => window.removeEventListener('keydown', handlePopupKeyPress)
+  }, [showPopup])
 
   // Auto-scroll to bottom when new lines are added
   useEffect(() => {
@@ -212,44 +317,251 @@ export default function AsciiAnimation({ asciiContent }: Props) {
     }
   }
 
+  const TITLE_SCREEN = {
+    'main': `INITIATING GOVT SYSTEM v8.3`,
+    'sub': `'GOVT_MAIN.EXE' HAS FAILED INTEGRITY CHECK`,
+    'footer': `[INFO] EMERGENCY REPAIR REQUIRED`,
+    'action': `-- PRESS [X] TO CONTINUE --`
+  }
+
   return (
-    <main className={styles.main}>
-      <div style={{ display: 'flex', width: '100%', height: '100%', justifyContent: 'center', alignItems: 'center' }}>
+    <main className={styles.main} style={{ backgroundColor: bgColor, transition: 'background-color 0.5s ease' }}>
+      <div style={{ display: 'flex', width: '100%', height: '100%', justifyContent: 'center', alignItems: 'center', overflow: 'hidden' }}>
         {/* Left: ASCII animation and GOVT UPDATE */}
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minWidth: 0 }}>
-          <pre className={styles.ascii} style={{ background: 'none', boxShadow: 'none', padding: '0 32px', marginBottom: '32px' }}>
+        <div style={{
+          flex: showTitleScreen ? 1 : 0.5,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          minWidth: 0,
+          transition: 'flex 0.8s ease-in-out'
+        }}>
+          <pre className={styles.ascii} style={{
+            background: 'none',
+            boxShadow: 'none',
+            padding: '0 32px',
+            marginBottom: '32px',
+            color: patchApplied ? '#EB8ACA' : '#ffffff'
+          }}>
             {displayText.join('')}
           </pre>
-           <pre className={styles.ascii} style={{ background: 'none', boxShadow: 'none', padding: '0 32px', fontSize: '13px', letterSpacing: '1px', margin: 0 }}>
-  {`
-     ___   ___  __ _  __  ___ _____  _   __   __       
-    / o | / _/ / // |/ /,' _//_  _/.' \\ / /  / /       
-   /  ,' / _/ / // || /_\\ `.  / / / o // /_ / /_       
-  /__/`_\\/___//_//_/|_//___,' /_/ /_n_//___//___/       
-                                                     
-   _____ _ __ ___    __   _   _ __ _____               
-  / _  _//// // _/  ,'_/ ,' \\ /// //_  _/               
-   / / / ` // _/  / /_n/ o || V /  / /                 
-  /__/ _n_//___/  |__,'|_,' |_,'  /_/                  
-  `}
-           </pre>
+          <pre className={styles.ascii} style={{
+            background: 'none',
+            boxShadow: 'none',
+            padding: '0 32px',
+            fontSize: '13px',
+            letterSpacing: '1px',
+            margin: 0,
+            color: patchApplied ? '#EB8ACA' : '#ffffff'
+          }}>
+            {/* display title screen */}
+            {showTitleScreen ? (
+              <>
+                {titleScreenLines.map((line, idx) => (
+                  <div key={idx} style={{ opacity: 1, animation: 'fadeIn 0.3s ease-in' }}>
+                    {line}
+                  </div>
+                ))}
+                {titleScreenLines.length >= 5 && (
+                  <>
+                    <br />
+                    <div style={{ opacity: 1, animation: 'fadeIn 0.3s ease-in', color: isTransitioning ? '#00ff00' : 'inherit' }}>
+                      {actionText}
+                    </div>
+                  </>
+                )}
+              </>
+            ) : (
+              `REBUILD GOVT SYSTEM DIST v8.3`
+            )}
+          </pre>
+
+          {/* Progress Bar */}
+          {!showTitleScreen && (
+            <div style={{ width: '80%', maxWidth: '500px', marginTop: '20px', fontFamily: 'monospace', textAlign: 'center' }}>
+              <div style={{
+                color: patchApplied ? '#EB8ACA' : '#ffffff',
+                fontSize: '12px',
+                textAlign: 'center'
+              }}>
+                [{progressStatus}]
+              </div>
+
+              {/* CLI-style progress bar */}
+              <div style={{
+                fontSize: '11px',
+                color: patchApplied ? '#EB8ACA' : '#ffffff',
+                padding: '8px 0px',
+              }}>
+                [{Array.from({ length: 20 }, (_, i) =>
+                  i < Math.floor(progress / 5) ? '█' : '░'
+                ).join('')}] {progress}%
+              </div>
+
+              {/* Status line */}
+              <div style={{
+                fontSize: '10px',
+                color: patchApplied ? '#EB8ACA' : '#ffffff',
+                textAlign: 'center',
+                opacity: 0.8
+              }}>
+                {patchApplied ? 'APPLYING 17+8_PEOPLE_POWER_PATCH' : 'SYSTEM_INTEGRITY_AUDIT.exe'}
+              </div>
+            </div>
+          )}
         </div>
         {/* Right: Terminal output */}
-        <div style={{ flex: 1, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', minWidth: 0 }}>
-          {!isAnimating && (
+        <div style={{
+          flex: showTitleScreen ? 0 : 0.5,
+          display: 'flex',
+          alignItems: 'flex-start',
+          justifyContent: 'center',
+          minWidth: 0,
+          maxHeight: '100vh',
+          overflow: 'hidden',
+          opacity: showTitleScreen ? 0 : 1,
+          transition: 'flex 0.8s ease-in-out, opacity 0.8s ease-in-out',
+          paddingTop: '40px'
+        }} ref={terminalRef}>
+
+          {!isAnimating && !showTitleScreen && (
             <div className={styles.systemOutput} style={{ background: 'none', boxShadow: 'none', padding: '0 32px', width: '100%' }}>
               {systemLines.map((line, idx) => (
-                <div key={idx} className={`${styles.line} ${getLineClass(line.color)}`} style={{ padding: '0 16px' }}>
+                <div
+                  key={idx}
+                  className={`${styles.line} ${getLineClass(line.color)}`}
+                  style={{
+                    padding: '0 16px',
+                    whiteSpace: 'pre-wrap',
+                    wordBreak: 'keep-all',
+                    overflowWrap: 'normal',
+                    color: line.color.startsWith('#') ? line.color : undefined
+                  }}
+                >
                   {line.text}
                 </div>
               ))}
-              {currentLineIndex < SYSTEM_LINES.length && showCursor && (
-                <span className={styles.cursor} style={{ paddingLeft: '8px' }}>▋</span>
+              {currentLineIndex < (patchApplied ? SYSTEM_LINES_PATCH : SYSTEM_LINES_SCAN).length && !showPopup && (
+                showCursor ?
+                  <span className={styles.cursor} style={{ paddingLeft: '8px', color: patchApplied ? '#EB8ACA' : 'inherit' }}>▋</span>
+                  :
+                  <span className={styles.cursorBlank} style={{ paddingLeft: '8px' }}>&nbsp;</span>
               )}
             </div>
           )}
         </div>
       </div>
+
+      {/* BIOS-style Popup */}
+      {showPopup && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 1000,
+          fontFamily: 'courier-new, monospace',
+          opacity: 0.95,
+        }}>
+          <div style={{
+            background: '#0000ff',
+            border: '4px solid #AAAAAA',
+            padding: '0',
+            width: '500px',
+            boxShadow: '10px 10px 0 2px #000'
+          }}>
+            {/* Title bar */}
+            <div style={{
+              background: '#d25d99',
+              color: '#FFFFFF',
+              padding: '12px 20px',
+              fontSize: '14px',
+              fontWeight: 'bold',
+              borderBottom: '2px solid #AAAAAA',
+              letterSpacing: '2px'
+            }}>
+              [17+8] NEW PATCH DETECTED
+            </div>
+
+            {/* Content area */}
+            <div style={{
+              padding: '20px 10px 10px 10px',
+              background: '#019e50'
+            }}>
+              {/* Question text */}
+              <div style={{
+                fontSize: '12px',
+                marginBottom: '25px',
+                color: '#FFFFFF',
+                paddingLeft: '20px',
+                letterSpacing: '1px'
+              }}>
+                <b style={{
+                  paddingLeft: '-5px !important'
+                }}>
+                  [INFO]
+                </b>
+                <br />
+                v17+8_PEOPLE_POWER_PATCH <br />
+                <br />
+                <b style={{
+                  paddingLeft: '-5px !important'
+                }}>
+                  [WARNING]
+                </b>
+                <br />
+                All of these changes are irreversible. <br />
+                No more goblins will be included in future govt. <br />
+                <br />
+                Do you wish to proceed?
+              </div>
+
+              {/* Separator line */}
+              <div style={{
+                borderTop: '2px solid #AAAAAA',
+                marginBottom: '20px'
+              }} />
+
+              {/* Options */}
+              <div style={{
+                display: 'flex',
+                justifyContent: 'center',
+                gap: '80px',
+                paddingBottom: '15px'
+              }}>
+                <div style={{
+                  fontSize: '12px',
+                  color: '#FFFFFF',
+                  cursor: 'pointer',
+                  letterSpacing: '2px'
+                }}>
+                  Yes
+                </div>
+                <div style={{
+                  fontSize: '12px',
+                  color: '#FFFFFF',
+                  cursor: 'pointer',
+                  letterSpacing: '2px'
+                }}>
+                  No
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <footer style={{ position: 'absolute', bottom: '25px', width: '100%' }}>
+        <p style={{ textAlign: 'center', fontSize: '12px', color: '#ffffff' }}>
+          &copy; 2025 fstar*
+        </p>
+
+      </footer>
     </main>
   )
 }

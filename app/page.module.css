@@ -7,6 +7,45 @@
   padding: 0;
   overflow: hidden;
   background-color: rgb(0, 0, 255);
+  position: relative;
+}
+
+/* CRT Effect Container */
+.main::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.06),
+      rgba(0, 255, 0, 0.02),
+      rgba(0, 0, 255, 0.06)
+    );
+  background-size: 100% 4px, 30px 100%;
+  z-index: 999;
+  pointer-events: none;
+  animation: flicker 100ms infinite;
+}
+
+/* CRT Vignette Effect */
+.main::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 0, 255, 0) 70%,
+    rgba(0, 0, 100, 0.8) 100%
+  );
+  z-index: 998;
+  pointer-events: none;
 }
 
 .crtEffect {
@@ -17,6 +56,7 @@
   height: 100vh;
   position: relative;
   background: none;
+  z-index: 1;
 }
 
 .crtEffect::before {
@@ -28,7 +68,7 @@
   bottom: 0;
   right: 0;
   background: rgba(18, 16, 16, 0.1);
-  opacity: 0;
+  opacity: 0.3;
   z-index: 2;
   pointer-events: none;
   animation: scanlines 10s linear infinite;
@@ -43,7 +83,7 @@
   bottom: 0;
   right: 0;
   background: rgba(0, 0, 255, 0.02);
-  opacity: 0;
+  opacity: 0.5;
   z-index: 2;
   pointer-events: none;
   animation: flicker2 0.3s infinite;
@@ -92,7 +132,7 @@
 .ascii {
   font-family: 'Consolas', 'Courier New', monospace;
   font-size: 13px;
-  line-height: 1.0;
+  line-height: 1.1;
   color: white;
   white-space: pre;
   text-align: center;
@@ -105,11 +145,14 @@
   font-size: 14px;
   line-height: 1.6;
   color: white;
+  width: 100%;
+  max-height: 600px;
 }
 
 .line {
   margin: 2px 0;
   animation: lineAppear 0.1s ease-out;
+  font-size: 10.5px;
 }
 
 .white {
@@ -145,48 +188,17 @@
   text-shadow: 0 0 8px rgba(255,255,255,0.9);
 }
 
+.cursorBlank {
+  color: transparent;
+  margin-left: 2px;
+}
+
 @keyframes flicker {
   0% {
-    opacity: 0.97;
-  }
-  5% {
-    opacity: 0.98;
-  }
-  10% {
-    opacity: 0.96;
-  }
-  15% {
-    opacity: 0.99;
-  }
-  20% {
-    opacity: 0.97;
-  }
-  25% {
-    opacity: 0.98;
-  }
-  30% {
-    opacity: 0.96;
-  }
-  35% {
-    opacity: 0.99;
-  }
-  40% {
-    opacity: 0.97;
-  }
-  45% {
-    opacity: 0.96;
-  }
-  50% {
-    opacity: 0.99;
-  }
-  55% {
-    opacity: 0.97;
-  }
-  60% {
-    opacity: 0.98;
+    transform: translateY(1px);
   }
   100% {
-    opacity: 0.97;
+    transform: translateY(0px);
   }
 }
 
@@ -213,10 +225,10 @@
 
 @keyframes textGlow {
   0% {
-    text-shadow: 0 0 5px rgba(0, 255, 0, 0.6), 0 0 10px rgba(0, 255, 0, 0.4);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.4);
   }
   100% {
-    text-shadow: 0 0 10px rgba(0, 255, 0, 0.9), 0 0 20px rgba(0, 255, 0, 0.7);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 20px rgba(255, 255, 255, 0.7);
   }
 }
 
@@ -254,6 +266,8 @@
   
   .systemOutput {
     font-size: 11px;
+    max-height: 500px;
+    overflow-y: auto;
   }
 }
 
@@ -269,5 +283,7 @@
   
   .systemOutput {
     font-size: 9px;
+    max-height: 400px;
+    overflow-y: auto;
   }
 }
